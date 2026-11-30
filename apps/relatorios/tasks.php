@@ -1,6 +1,6 @@
 <?php
 
-function gerarRelatorioDiario(): void
+function gerarRelatorio(): void
 {
     $arquivo = dirname(__DIR__, 2) . '/storage/relatorio.txt';
 
@@ -9,9 +9,4 @@ function gerarRelatorioDiario(): void
         'Relatório gerado em ' . date('Y-m-d H:i:s') . "\n",
         FILE_APPEND | LOCK_EX
     );
-}
-
-function gerarRelatorio(): void
-{
-    gerarRelatorioDiario();
 }

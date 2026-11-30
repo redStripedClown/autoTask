@@ -228,27 +228,43 @@ class AutoTask
                 $erro = $e;
             }
 
-            $duracao = microtime(true) - $t0;
+                    $duracao = microtime(true) - $t0;
 
+        $falhaLog = null;
+
+        try {
+            $this->registrarLog(
+                $name,
+                $inicio,
+                $duracao,
+                $erro === null ? 'sucesso' : 'falha',
+                $retryer->getTentativas(),
+                $erro?->getMessage()
+            );
+        } catch (Throwable $eLog) {
+            $falhaLog = $eLog;
+        } finally {
             try {
-                $this->registrarLog(
-                    $name,
-                    $inicio,
-                    $duracao,
-                    $erro === null ? 'sucesso' : 'falha',
-                    $retryer->getTentativas(),
-                    $erro?->getMessage()
-                );
-            } finally {
-                // O estado é atualizado tanto no sucesso quanto na falha (issue #11)
                 $this->registrarExecucao($name);
+            } catch (Throwable $eState) {
+                // state.json é "best effort": não derruba a execução
+                fwrite(
+                    STDERR,
+                    'Aviso: falha ao registrar estado de "' . $name . '": '
+                    . $eState->getMessage() . PHP_EOL
+                );
             }
+        }
 
-            if ($erro !== null) {
-                throw $erro;
-            }
+        // Erro da tarefa tem prioridade; só propaga erro de log se a tarefa passou.
+        if ($erro !== null) {
+            throw $erro;
+        }
+        if ($falhaLog !== null) {
+            throw $falhaLog;
+        }
 
-            return 'sucesso';
+        return 'sucesso';
         } finally {
             // O lock é liberado sempre, com sucesso, falha ou exceção
             $this->liberarLock($lock);

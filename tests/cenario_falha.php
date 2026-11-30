@@ -35,7 +35,7 @@ if (!is_dir($storage)) {
 @unlink($storage . '/logs.jsonl');
 @unlink($storage . '/state.json');
 
-$config = require $raiz . '/config/tasks.php';
+$config = require $raiz . '/config/tasks.test.php';
 
 $auto = new AutoTask($config, $storage);
 $auto->register('tarefa_com_erro', 'tarefaComErro');

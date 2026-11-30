@@ -365,9 +365,17 @@ class AutoTask
             throw new InvalidArgumentException('Status de log inválido: ' . $status);
         }
 
+        // Calcula o fim a partir do início + duração, mantendo o fuso do início.
+        $segInteiros  = (int) $duracao;
+        $microSegundos = (int) round(($duracao - $segInteiros) * 1_000_000);
+
+        $fim = DateTimeImmutable::createFromInterface($inicio)
+            ->modify("+{$segInteiros} seconds +{$microSegundos} microseconds");
+
         $entrada = [
             'task'     => $tarefa,
             'start'    => $inicio->format(DateTimeInterface::ATOM),
+            'end'      => $fim->format(DateTimeInterface::ATOM),   // <-- novo
             'duration' => round($duracao, 4),
             'status'   => $status,
             'attempts' => $tentativas,

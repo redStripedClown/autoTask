@@ -22,10 +22,10 @@ if ($comando === null) {
 
 if ($comando === 'pending') {
     $auto = autotask_bootstrap(__DIR__);
-    $auto->runPending();
-    exit(empty(array_filter($auto->runPending(), 
-                            fn($s) => $s === 'falha')) 
-                            ? 0 : 1);
+    $resultado = $auto->runPending();
+    $falhou = in_array('falha', $resultado, true)
+           || in_array('nao_registrada', $resultado, true);
+    exit($falhou ? 1 : 0);
 }
 
 if ($comando === 'task') {

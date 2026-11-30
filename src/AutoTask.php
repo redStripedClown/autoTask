@@ -391,4 +391,13 @@ class AutoTask
             throw new StorageException('Não foi possível gravar o log: ' . $this->logFile);
         }
     }
+
+    public function getTaskDescription(string $name): ?string
+{
+    if (!isset($this->config['tasks'][$name])) {
+        throw new InvalidArgumentException('Tarefa não configurada em config/tasks.php: ' . $name);
+    }
+
+    return $this->config['tasks'][$name]['description'] ?? null;
+}
 }

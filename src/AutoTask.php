@@ -127,7 +127,9 @@ class AutoTask
         }
 
         return false;
-        } catch (\Exception) { $ultimaExecucaoEm = null;
+        } catch (\Throwable) {
+            return false;
+        }
     }
 
     private function lerEstado(): array

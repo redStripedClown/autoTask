@@ -16,20 +16,18 @@
  */
 return [
     'tasks' => [
-        // Tarefa de exemplo, usada para testar o framework.
         'hello_world' => [
+            'description' => 'Tarefa de exemplo que imprime "Hello World!" (usada nos testes do framework).',
             'frequency'   => ['type' => 'interval', 'minutes' => 1],
             'max_retries' => 0,
         ],
         'limpar_temporarios' => [
+            'description' => 'Remove arquivos temporários autotask_* de /tmp.',
             'frequency'   => ['type' => 'daily', 'time' => '08:00'],
             'max_retries' => 2,
         ],
-        'tarefa_com_erro' => [
-            'frequency'   => ['type' => 'interval', 'minutes' => 2],
-            'max_retries' => 3,
-        ],
         'gerar_relatorio' => [
+            'description' => 'Gera relatório diário em storage/relatorio.txt.',
             'frequency'   => ['type' => 'daily', 'time' => '08:00'],
             'max_retries' => 1,
         ],
